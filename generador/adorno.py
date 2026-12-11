@@ -6,9 +6,14 @@ Por cada nombre se generan 3 STL alineados entre sí:
   - <Nombre>_texto_rojo.stl  : solo las letras, apoyadas sobre la base.
   - <Nombre>_completo.stl    : todo en una sola pieza (para imprimir con
                                una sola boquilla y cambio de filamento).
+Además, opcionalmente:
+  - <Nombre>.3mf (--salida-3mf): un objeto con dos partes que ya viene con
+    la base en el filamento 1 (blanco) y las letras en el filamento 2 (rojo).
+  - <Nombre>.stl (--salida-completos): la pieza completa, todos en una carpeta.
 
 Uso:
-    python3 adorno.py --nombres nombres.txt --fuente fuentes/Pacifico-Regular.ttf --salida ../stl
+    python3 adorno.py --nombres nombres.txt --fuente fuentes/Pacifico-Regular.ttf \
+        --salida ../stl --salida-3mf ../3mf_color --salida-completos ../stl_completos
 """
 import argparse
 import math
@@ -21,6 +26,7 @@ from shapely import affinity
 from shapely.geometry import MultiPolygon, Point, Polygon, box
 from shapely.ops import unary_union
 
+from exportar_3mf import exportar_3mf
 from texto import Fuente
 
 # ---------------------------------------------------------------- medidas (mm)
@@ -151,7 +157,7 @@ def nombre_archivo(nombre):
     return "".join(c for c in s if c.isalnum() or c in "-_")
 
 
-def generar(fuente, nombre, carpeta):
+def generar(fuente, nombre, carpeta, carpeta_3mf=None, carpeta_completos=None):
     base2d, letras2d = geometria(fuente, nombre)
     assert isinstance(base2d, Polygon), f"{nombre}: la base quedó en varias piezas"
 
@@ -170,6 +176,13 @@ def generar(fuente, nombre, carpeta):
     base.export(os.path.join(destino, f"{archivo}_base_blanco.stl"))
     texto.export(os.path.join(destino, f"{archivo}_texto_rojo.stl"))
     completo.export(os.path.join(destino, f"{archivo}_completo.stl"))
+    if carpeta_completos:
+        os.makedirs(carpeta_completos, exist_ok=True)
+        completo.export(os.path.join(carpeta_completos, f"{archivo}.stl"))
+    if carpeta_3mf:
+        os.makedirs(carpeta_3mf, exist_ok=True)
+        exportar_3mf(os.path.join(carpeta_3mf, f"{archivo}.3mf"), nombre,
+                     [("base (blanco)", base, 1), ("texto (rojo)", texto, 2)])
     return base2d, letras2d
 
 
@@ -178,6 +191,8 @@ def main():
     ap.add_argument("--nombres", required=True)
     ap.add_argument("--fuente", required=True)
     ap.add_argument("--salida", required=True)
+    ap.add_argument("--salida-3mf")
+    ap.add_argument("--salida-completos")
     args = ap.parse_args()
 
     fuente = Fuente(args.fuente)
@@ -189,7 +204,7 @@ def main():
         if n in vistos:
             continue
         vistos.add(n)
-        base2d, letras2d = generar(fuente, n, args.salida)
+        base2d, letras2d = generar(fuente, n, args.salida, args.salida_3mf, args.salida_completos)
         b = base2d.bounds
         print(f"{n:12s} {b[2]-b[0]:5.1f} x {b[3]-b[1]:5.1f} mm")
 

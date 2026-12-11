@@ -16,6 +16,11 @@ arbolitos abajo.
 
 ## Archivos
 
+**`3mf_color/`** (recomendado si tenés AMS): los 30 adornos en 3MF, uno por nombre.
+Cada archivo es un solo objeto con dos partes que ya vienen asignadas:
+la base al **filamento 1** (blanco) y las letras al **filamento 2** (rojo).
+No hay que pintar nada. También están todos juntos en `adornos_3mf_color.zip`.
+
 **`stl_completos/`**: los 30 adornos completos, un STL por nombre (`Mariano.stl`, `Sole.stl`…).
 También están todos juntos en `adornos_completos_stl.zip`.
 
@@ -32,7 +37,14 @@ Además, para impresión multicolor por partes, en `stl/<Nombre>/` hay 3 archivo
 
 ## Cómo imprimir
 
-**Con AMS / multicolor (Bambu Studio, OrcaSlicer, PrusaSlicer):**
+**Con AMS (Bambu Studio u OrcaSlicer) — usando los 3MF:**
+1. Abrí o arrastrá el `.3mf` del nombre (podés arrastrar varios a la vez).
+2. Si avisa que "el 3mf no es de Bambu Lab", aceptá: se cargan la geometría y los colores.
+3. Ya viene la base en el filamento 1 y las letras en el filamento 2. Solo fijate que en la
+   barra lateral el filamento 1 sea blanco y el 2 rojo (o sincronizá con el AMS), y al
+   mandar a imprimir asigná cada uno a su bandeja del AMS.
+
+**Con AMS usando los STL por partes (alternativa):**
 1. Arrastrá juntos `_base_blanco.stl` y `_texto_rojo.stl` del mismo nombre.
 2. Cuando pregunte si querés cargarlos como un solo objeto con varias partes, respondé **Sí**.
 3. Asigná el filamento blanco a la base y el rojo al texto.
@@ -51,7 +63,8 @@ Recomendado: capa de 0,2 mm, 15–20 % de relleno, sin soportes, cara plana sobr
 pip install -r generador/requirements.txt
 cd generador
 # editar nombres.txt (un nombre por línea)
-python3 adorno.py --nombres nombres.txt --fuente fuentes/Pacifico-Regular.ttf --salida ../stl
+python3 adorno.py --nombres nombres.txt --fuente fuentes/Pacifico-Regular.ttf --salida ../stl \
+    --salida-3mf ../3mf_color --salida-completos ../stl_completos
 python3 vista_previa.py nombres.txt fuentes/Pacifico-Regular.ttf ../vista_previa.png
 ```
 
