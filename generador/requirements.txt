@@ -1,0 +1,10 @@
+shapely
+trimesh
+numpy
+scipy
+networkx
+manifold3d
+mapbox_earcut
+fonttools
+uharfbuzz
+matplotlib
