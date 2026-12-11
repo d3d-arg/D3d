@@ -19,8 +19,7 @@ arbolitos abajo.
 **`stl_completos/`**: los 30 adornos completos, un STL por nombre (`Mariano.stl`, `Sole.stl`…).
 También están todos juntos en `adornos_completos_stl.zip`.
 
-Además, para impresión multicolor por partes, 
-En `stl/<Nombre>/` hay 3 archivos por nombre, alineados entre sí:
+Además, para impresión multicolor por partes, en `stl/<Nombre>/` hay 3 archivos por nombre, alineados entre sí:
 
 | Archivo | Para qué |
 |---|---|
