@@ -16,6 +16,10 @@ arbolitos abajo.
 
 ## Archivos
 
+**`stl_completos/`**: los 30 adornos completos, un STL por nombre (`Mariano.stl`, `Sole.stl`…).
+También están todos juntos en `adornos_completos_stl.zip`.
+
+Además, para impresión multicolor por partes, 
 En `stl/<Nombre>/` hay 3 archivos por nombre, alineados entre sí:
 
 | Archivo | Para qué |
@@ -35,7 +39,7 @@ En `stl/<Nombre>/` hay 3 archivos por nombre, alineados entre sí:
 3. Asigná el filamento blanco a la base y el rojo al texto.
 
 **Con un solo extrusor (cambio de filamento):**
-1. Cargá `_completo.stl`.
+1. Cargá el STL del nombre desde `stl_completos/`.
 2. En la vista de capas, agregá un cambio de filamento (o pausa) en la primera capa
    por encima de los 3,0 mm (3,2 mm si imprimís a 0,2 mm de capa).
 3. Empezá en blanco y cambiá a rojo cuando la impresora se detenga.
