@@ -30,3 +30,5 @@ Rosario
 Nazareno
 Joaco
 Juan
+Vero
+Luci

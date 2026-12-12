@@ -16,12 +16,12 @@ arbolitos abajo.
 
 ## Archivos
 
-**`3mf_color/`** (recomendado si tenés AMS): los 30 adornos en 3MF, uno por nombre.
+**`3mf_color/`** (recomendado si tenés AMS): los 32 adornos en 3MF, uno por nombre.
 Cada archivo es un solo objeto con dos partes que ya vienen asignadas:
 la base al **filamento 1** (blanco) y las letras al **filamento 2** (rojo).
 No hay que pintar nada. También están todos juntos en `adornos_3mf_color.zip`.
 
-**`stl_completos/`**: los 30 adornos completos, un STL por nombre (`Mariano.stl`, `Sole.stl`…).
+**`stl_completos/`**: los 32 adornos completos, un STL por nombre (`Mariano.stl`, `Sole.stl`…).
 También están todos juntos en `adornos_completos_stl.zip`.
 
 Además, para impresión multicolor por partes, en `stl/<Nombre>/` hay 3 archivos por nombre, alineados entre sí:
@@ -33,7 +33,7 @@ Además, para impresión multicolor por partes, en `stl/<Nombre>/` hay 3 archivo
 | `<Nombre>_completo.stl` | Todo en una sola pieza, para impresoras de un solo color. |
 
 **Victoria** y **Julieta** están dos veces en la lista: imprimí 2 de cada uno
-(30 nombres distintos, 32 adornos en total).
+(32 nombres distintos, 34 adornos en total).
 
 ## Cómo imprimir
 
